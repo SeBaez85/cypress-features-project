@@ -1,0 +1,28 @@
+{
+  "name": "cypress-project",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "pretest": "rimraf cypress/reports",
+    "test": "npx cypress run --reporter mochawesome || exit 0",
+    "posttest": "npm run merge-json-reports && npm run generate-html-reports",
+    "merge-json-reports": "mochawesome-merge cypress/reports/mochawesome-reports/*.json > cypress/reports/myReport.json",
+    "generate-html-reports": "marge cypress/reports/myReport.json --reportDir ./ --inline",
+    "reports": "npm run test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "cypress": "^15.3.0",
+    "rimraf": "^6.0.1"
+  },
+  "devDependencies": {
+    "cypress-downloadfile": "^1.2.4",
+    "cypress-file-upload": "^5.0.8",
+    "mochawesome": "^7.1.4",
+    "mochawesome-merge": "^5.0.0",
+    "mochawesome-report-generator": "^6.3.0"
+  }
+}
